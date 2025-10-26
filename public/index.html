@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Form -->
+        <div id="login-container" class="container">
+            <div class="login-form">
+                <h1>User Dashboard</h1>
+                <h2>Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="register-link">
+                    Don't have an account? 
+                    <a href="#" id="show-register">Register here</a>
+                </p>
+                <div id="login-message" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-container" class="container hidden">
+            <div class="login-form">
+                <h1>User Dashboard</h1>
+                <h2>Register</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-username">Username:</label>
+                        <input type="text" id="reg-username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email:</label>
+                        <input type="email" id="reg-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password:</label>
+                        <input type="password" id="reg-password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                <p class="register-link">
+                    Already have an account? 
+                    <a href="#" id="show-login">Login here</a>
+                </p>
+                <div id="register-message" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="hidden">
+            <header class="dashboard-header">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span id="welcome-user"></span>
+                    <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                </div>
+            </header>
+            
+            <nav class="dashboard-nav">
+                <button id="weather-tab" class="nav-btn active">Weather</button>
+                <button id="users-tab" class="nav-btn">User Management</button>
+            </nav>
+            
+            <main class="dashboard-main">
+                <!-- Weather Section -->
+                <div id="weather-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Weather Dashboard</h2>
+                    </div>
+                    <div class="weather-grid" id="weather-grid">
+                        <!-- Weather cards will be populated here -->
+                    </div>
+                </div>
+
+                <!-- User Management Section -->
+                <div id="users-section" class="dashboard-section hidden">
+                    <div class="section-header">
+                        <h2>User Management</h2>
+                        <button id="add-user-btn" class="btn btn-primary">Add New User</button>
+                    </div>
+                    
+                    <div class="users-table-container">
+                        <div id="users-loading" class="loading">Loading users...</div>
+                        <table id="users-table" class="users-table hidden">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- Users will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- User Modal -->
+        <div id="user-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Add User</h3>
+                    <button id="close-modal" class="close-btn">&times;</button>
+                </div>
+                <form id="user-form">
+                    <div class="form-group">
+                        <label for="modal-username">Username:</label>
+                        <input type="text" id="modal-username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-email">Email:</label>
+                        <input type="email" id="modal-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-password">Password:</label>
+                        <input type="password" id="modal-password" name="password">
+                        <small id="password-help" class="form-help">Leave empty to keep current password</small>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-user" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" id="save-user" class="btn btn-primary">Save User</button>
+                    </div>
+                </form>
+                <div id="user-modal-message" class="message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load modules in order -->
+    <script src="js/auth.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

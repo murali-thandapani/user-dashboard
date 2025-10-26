@@ -1,0 +1,5 @@
+Prompt 1: create user dashboard page with authentication enabled. Use ReactJS for the backend and use SQL lite for storing user information. Html, CSS and Java script for the front end. User credential validation to be performed by fetching with SQL Lite. After successful authentication, please display city with weather information as listing in a grid format. Create a projects under the folder "D:\Projects\user-dashboard\"
+
+Prompt 2: Add screen for managing the user. We can be able to add new user, edit existing user and able to delete as well.
+
+Prompt 3: Create separate js file for weather and user.
